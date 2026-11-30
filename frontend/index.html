@@ -9,12 +9,18 @@
 <body>
     <div class="container">
         <h1>📝 Мои задачи</h1>
-
+        <p id="counter" class="counter"></p>
         <form id="task-form">
             <input type="text" id="title" placeholder="Название задачи" required>
             <input type="text" id="description" placeholder="Описание (необязательно)">
             <button type="submit">Добавить</button>
         </form>
+
+        <div class="filters">
+            <button data-filter="all" class="active">Все</button>
+            <button data-filter="active">Активные</button>
+            <button data-filter="done">Выполненные</button>
+        </div>
 
         <ul id="task-list"></ul>
         <p id="empty" class="empty hidden">Задач пока нет. Добавь первую! 🚀</p>

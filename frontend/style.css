@@ -92,3 +92,16 @@ form {
 .hidden {
     display: none;
 }
+
+.counter {
+    color: #7f8c8d;
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+}
+
+.filters { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.filters button {
+    padding: .4rem 1rem; border: 1px solid #ccc; border-radius: 6px;
+    background: #fff; cursor: pointer;
+}
+.filters button.active { background: #3498db; color: #fff; border-color: #3498db; }
