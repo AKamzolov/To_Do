@@ -35,6 +35,10 @@ class TaskResponse(BaseModel):
     class Config:
         from_attributes = True  # Важно для чтения из SQLAlchemy объектов [citation:5]
 
+class TaskUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+
 # --- Эндпоинты ---
 
 @app.post("/tasks/", response_model=TaskResponse)
@@ -69,10 +73,6 @@ def delete_task(task_id: int, db: Session = Depends(get_db)):
     db.commit()
     return {"message": "Task deleted"}
 
-class TaskUpdate(BaseModel):
-    title: Optional[str] = None
-    description: Optional[str] = None
-
 @app.put("/tasks/{task_id}", response_model=TaskResponse)
 def update_task(task_id: int, task: TaskUpdate, db: Session = Depends(get_db)):
     db_task = db.query(models.Task).filter(models.Task.id == task_id).first()
@@ -85,4 +85,3 @@ def update_task(task_id: int, task: TaskUpdate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(db_task)
     return db_task
-

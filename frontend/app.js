@@ -72,8 +72,10 @@ list.addEventListener("click", async (e) => {
 
     if (btn.dataset.action === "complete") {
         await fetch(`${API}/tasks/${id}/complete`, { method: "PATCH" });
+        loadTasks();
     } else if (btn.dataset.action === "delete") {
         await fetch(`${API}/tasks/${id}`, { method: "DELETE" });
+        loadTasks();
     } else if (btn.dataset.action === "edit") {
         const li = btn.closest("li");
         const titleEl = li.querySelector(".title");
@@ -84,9 +86,10 @@ list.addEventListener("click", async (e) => {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ title: newTitle.trim() }),
             });
+            loadTasks();      // ← перерисовка только если реально сохранили
         }
+        return;               // ← выходим, чтобы не было двойного loadTasks
     }
-    loadTasks();
 });
 
 // --- Фильтры ---
