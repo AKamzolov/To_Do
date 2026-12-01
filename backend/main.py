@@ -8,8 +8,8 @@ from database import engine, get_db
 from fastapi.middleware.cors import CORSMiddleware
 
 
-# Создаём таблицы в БД при старте (если их нет)
-models.Base.metadata.create_all(bind=engine)
+# Создаём таблицы в БД при старте (если их нет) --- убрано, т.к. схемой управляет alembic
+#models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="To-Do API")
 
