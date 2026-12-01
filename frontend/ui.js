@@ -30,3 +30,23 @@ export function renderTasks(tasks) {
         list.appendChild(li);
     });
 }
+// --- Уведомления (Тосты) ---
+const toastContainer = document.getElementById("toast-container");
+
+export function showToast(message, type = "info") {
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+
+    toastContainer.appendChild(toast);
+
+    // Небольшая задержка, чтобы браузер успел применить стили и анимация сработала
+    setTimeout(() => toast.classList.add("show"), 10);
+
+    // Удаляем через 3 секунды
+    setTimeout(() => {
+        toast.classList.remove("show");
+        // Удаляем элемент из DOM после завершения анимации
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}

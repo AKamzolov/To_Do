@@ -18,7 +18,7 @@ async function loadAndRender() {
         ui.renderTasks(visible);
     } catch (error) {
         console.error(error);
-        alert("Не удалось загрузить задачи. Проверьте соединение.");
+        ui.showToast("Не удалось загрузить задачи. Проверьте соединение.", "error");
     }
 }
 
@@ -34,7 +34,7 @@ form.addEventListener("submit", async (e) => {
         form.reset();
         await loadAndRender();
     } catch (error) {
-        alert(error.message);
+        ui.showToast(error.message, "error");
     }
 });
 
@@ -62,7 +62,7 @@ ui.list.addEventListener("click", async (e) => {
         }
         await loadAndRender();
     } catch (error) {
-        alert(error.message);
+        ui.showToast(error.message, "error");
     }
 });
 
