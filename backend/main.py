@@ -35,8 +35,8 @@ class TaskResponse(BaseModel):
     description: Optional[str]
     completed: bool
 
-    class Config:
-        from_attributes = True  # Важно для чтения из SQLAlchemy объектов [citation:5]
+    model_config = {"from_attributes": True}    # Важно для чтения из SQLAlchemy объектов [citation:5]
+                                                # Новый синтаксис Pydantic V2
 
 class TaskUpdate(BaseModel):
     title: Optional[str] = None
