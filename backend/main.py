@@ -11,10 +11,30 @@ from fastapi.middleware.cors import CORSMiddleware
 from auth import get_current_user, get_password_hash, verify_password, create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES
 from datetime import timedelta
 
+import logging
+from contextlib import asynccontextmanager
+from alembic import command
+from alembic.config import Config
+
+logger = logging.getLogger(__name__)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Этот код выполняется при старте приложения
+    try:
+        alembic_cfg = Config("alembic.ini")
+        command.upgrade(alembic_cfg, "head")
+        logger.info("✅ Миграции БД успешно применены")
+    except Exception as exc:
+        logger.error("❌ Ошибка миграции БД: %s", exc)
+        # Не роняем приложение, чтобы Render видел, что сервис жив
+    yield
+    # Здесь можно добавить код при остановке (не обязательно)
+
 # Создаём таблицы в БД при старте (если их нет) --- убрано, т.к. схемой управляет alembic
 #models.Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="To-Do API")
+app = FastAPI(title="To-Do API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
