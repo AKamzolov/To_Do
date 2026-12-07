@@ -143,3 +143,55 @@ form {
 .toast.success {
     background-color: #2ecc71; /* Зеленый для успеха */
 }
+
+/* --- Экран логина и регистрации --- */
+#auth-screen, #register-screen {
+    max-width: 400px;
+    margin: 50px auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#auth-screen form, #register-screen form {
+    display: flex;
+    flex-direction: column;
+}
+
+#auth-screen input, #register-screen input {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#auth-screen button, #register-screen button {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+#auth-screen a, #register-screen a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+#auth-screen p, #register-screen p {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.logout-btn:hover {
+    background: #e74c3c;
+    color: white;
+}

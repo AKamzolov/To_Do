@@ -8,24 +8,54 @@
 </head>
 <body>
     <div class="container">
-        <h1>📝 Мои задачи</h1>
-        <p id="counter" class="counter"></p>
-        <form id="task-form">
-            <input type="text" id="title" placeholder="Название задачи" required>
-            <input type="text" id="description" placeholder="Описание (необязательно)">
-            <button type="submit">Добавить</button>
-        </form>
-
-        <div class="filters">
-            <button data-filter="all" class="active">Все</button>
-            <button data-filter="active">Активные</button>
-            <button data-filter="done">Выполненные</button>
+        <!-- ЭКРАН ВХОДА -->
+        <div id="auth-screen">
+            <h1>🔐 Вход в систему</h1>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Пароль" required>
+                <button type="submit">Войти</button>
+            </form>
+            <p>Нет аккаунта? <a href="#" id="show-register">Зарегистрироваться</a></p>
         </div>
 
-        <ul id="task-list"></ul>
-        <p id="empty" class="empty hidden">Задач пока нет. Добавь первую! 🚀</p>
+        <!-- ЭКРАН РЕГИСТРАЦИИ -->
+        <div id="register-screen" class="hidden">
+            <h1>📝 Регистрация</h1>
+            <form id="register-form">
+                <input type="email" id="register-email" placeholder="Email" required>
+                <input type="password" id="register-password" placeholder="Пароль" required>
+                <button type="submit">Создать аккаунт</button>
+            </form>
+            <p>Уже есть аккаунт? <a href="#" id="show-login">Войти</a></p>
+        </div>
+
+        <!-- ОСНОВНОЙ ИНТЕРФЕЙС (СКРЫТ ДО ВХОДА) -->
+        <div id="main-app" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>📝 Мои задачи</h1>
+                <button id="logout-btn" class="logout-btn">Выйти</button>
+            </div>
+
+            <p id="counter" class="counter"></p>
+
+            <form id="task-form">
+                <input type="text" id="title" placeholder="Название задачи" required>
+                <input type="text" id="description" placeholder="Описание (необязательно)">
+                <button type="submit">Добавить</button>
+            </form>
+
+            <div class="filters">
+                <button data-filter="all" class="active">Все</button>
+                <button data-filter="active">Активные</button>
+                <button data-filter="done">Выполненные</button>
+            </div>
+
+            <ul id="task-list"></ul>
+            <p id="empty" class="empty hidden">Задач пока нет. Добавь первую! 🚀</p>
+        </div>
     </div>
-    <script type="module" src="app.js"></script>
     <div id="toast-container" class="toast-container"></div>
+    <script type="module" src="app.js"></script>
 </body>
 </html>
