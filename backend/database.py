@@ -11,9 +11,14 @@ if not SQLALCHEMY_DATABASE_URL:
         "DATABASE_URL не задан. Скопируй .env.example в .env и укажи строку подключения."
     )
 
-# Render отдаёт URL вида postgresql://..., а SQLAlchemy 2.1 по умолчанию
-# ищет psycopg (v3). У нас установлен psycopg2 — принудительно указываем его.
-if SQLALCHEMY_DATABASE_URL.startswith("postgresql://"):
+# Render может выдавать URL как postgres:// или postgresql://.
+# SQLAlchemy 2.1 по умолчанию ищет драйвер psycopg (v3), а у нас установлен psycopg2.
+# Поэтому мы принудительно указываем драйвер psycopg2.
+if SQLALCHEMY_DATABASE_URL.startswith("postgres://"):
+    SQLALCHEMY_DATABASE_URL = SQLALCHEMY_DATABASE_URL.replace(
+        "postgres://", "postgresql+psycopg2://", 1
+    )
+elif SQLALCHEMY_DATABASE_URL.startswith("postgresql://"):
     SQLALCHEMY_DATABASE_URL = SQLALCHEMY_DATABASE_URL.replace(
         "postgresql://", "postgresql+psycopg2://", 1
     )
