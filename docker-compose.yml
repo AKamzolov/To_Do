@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: todo_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      # Внутри Docker-сети база данных доступна по имени сервиса "db"
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/todo_db
+      - SECRET_KEY=super-secret-key-change-me-in-production
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
