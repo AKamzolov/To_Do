@@ -6,9 +6,7 @@ from sqlalchemy.pool import StaticPool
 
 from main import app
 from database import Base, get_db
-import models
 
-# Используем SQLite в памяти для тестов
 SQLALCHEMY_DATABASE_URL = "sqlite://"
 
 engine = create_engine(
@@ -20,19 +18,16 @@ TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engin
 
 @pytest.fixture(scope="function")
 def db_session():
-    # Создаём таблицы перед каждым тестом
     Base.metadata.create_all(bind=engine)
     db = TestingSessionLocal()
     try:
         yield db
     finally:
         db.close()
-        # Удаляем таблицы после каждого теста
         Base.metadata.drop_all(bind=engine)
 
 @pytest.fixture(scope="function")
 def client(db_session):
-    # Переопределяем зависимость get_db, чтобы FastAPI использовал тестовую БД
     def override_get_db():
         try:
             yield db_session
@@ -43,3 +38,15 @@ def client(db_session):
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+@pytest.fixture(scope="function")
+def auth_client(client):
+    """Клиент с зарегистрированным и авторизованным пользователем."""
+    client.post("/register", json={"email": "test@test.com", "password": "secret"})
+    response = client.post(
+        "/token",
+        data={"username": "test@test.com", "password": "secret"}
+    )
+    token = response.json()["access_token"]
+    client.headers.update({"Authorization": f"Bearer {token}"})
+    return client
