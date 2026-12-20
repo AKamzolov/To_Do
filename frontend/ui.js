@@ -50,3 +50,34 @@ export function showToast(message, type = "info") {
         setTimeout(() => toast.remove(), 300);
     }, 3000);
 }
+export function renderEditForm(li, task) {
+    li.innerHTML = `
+        <div class="task-info">
+            <input type="text" class="edit-input" value="${task.title}" />
+            <input type="text" class="edit-input edit-desc" value="${task.description || ""}" placeholder="Описание (необязательно)" />
+        </div>
+        <div class="actions">
+            <button title="Сохранить" data-action="save" data-id="${task.id}">💾</button>
+            <button title="Отмена" data-action="cancel">❌</button>
+        </div>
+    `;
+
+    const titleInput = li.querySelector(".edit-input");
+    const descInput = li.querySelector(".edit-desc");
+
+    titleInput.focus();
+    titleInput.select();
+
+    // Enter — сохранить
+    li.querySelectorAll(".edit-input").forEach(input => {
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                li.querySelector('[data-action="save"]').click();
+            } else if (e.key === "Escape") {
+                e.preventDefault();
+                li.querySelector('[data-action="cancel"]').click();
+            }
+        });
+    });
+}

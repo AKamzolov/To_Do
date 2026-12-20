@@ -195,3 +195,25 @@ form {
     background: #e74c3c;
     color: white;
 }
+
+/* --- Inline-редактор --- */
+.edit-input {
+    width: 100%;
+    padding: .4rem;
+    border: 1px solid #3498db;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-bottom: .3rem;
+    box-sizing: border-box;
+}
+
+.edit-desc {
+    font-size: .85rem;
+    border-color: #ccc;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: #2980b9;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}

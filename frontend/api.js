@@ -48,14 +48,14 @@ export async function deleteTask(id) {
     if (!res.ok) throw new Error("Ошибка удаления");
 }
 
-export async function updateTask(id, title) {
+export async function updateTask(id, title, description) {
     const res = await fetch(`${API_URL}/tasks/${id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${getToken()}`
         },
-        body: JSON.stringify({ title }),
+        body: JSON.stringify({ title, description: description || null }),
     });
     if (!res.ok) throw new Error("Ошибка редактирования");
     return await res.json();

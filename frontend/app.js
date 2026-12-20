@@ -129,13 +129,18 @@ ui.list.addEventListener("click", async (e) => {
         else if (action === "delete") await api.deleteTask(id);
         else if (action === "edit") {
             const li = btn.closest("li");
-            const titleEl = li.querySelector(".title");
-            const newTitle = prompt("Новое название:", titleEl.textContent);
-            if (newTitle && newTitle.trim() && newTitle.trim() !== titleEl.textContent) {
-                await api.updateTask(id, newTitle.trim());
-            } else {
-                return;
-            }
+            const task = allTasks.find(t => t.id === parseInt(id));
+            if (!task) return;
+            ui.renderEditForm(li, task);
+            return; // выходим, чтобы не вызывать loadAndRender()
+        } else if (action === "save") {
+            const li = btn.closest("li");
+            const title = li.querySelector(".edit-input").value.trim();
+            const description = li.querySelector(".edit-desc").value.trim();
+            if (!title) return;
+            await api.updateTask(id, title, description);
+        } else if (action === "cancel") {
+            return loadAndRender(); // просто перерисовываем карточку без сохранения
         }
         await loadAndRender();
     } catch (error) {
