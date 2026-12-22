@@ -157,5 +157,28 @@ document.querySelectorAll(".filters button").forEach(b => {
     });
 });
 
+// --- Тёмная тема ---
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+    if (theme === "dark") {
+        document.body.classList.add("dark");
+        themeToggle.textContent = "☀️";
+    } else {
+        document.body.classList.remove("dark");
+        themeToggle.textContent = "🌙";
+    }
+}
+
+themeToggle.addEventListener("click", () => {
+    const isDark = document.body.classList.contains("dark");
+    const newTheme = isDark ? "light" : "dark";
+    localStorage.setItem("theme", newTheme);
+    applyTheme(newTheme);
+});
+
+// При загрузке страницы применяем сохраненную тему
+applyTheme(localStorage.getItem("theme") || "light");
+
 // --- Запуск ---
 checkAuth();

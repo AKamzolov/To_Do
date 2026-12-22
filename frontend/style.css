@@ -217,3 +217,74 @@ form {
     border-color: #2980b9;
     box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
 }
+
+/* --- Тёмная тема --- */
+body.dark {
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+    body.dark h1 {
+        color: #e0e0e0;
+    }
+
+    body.dark form input,
+    body.dark .edit-input {
+        background: #2a2a3e;
+        border-color: #444;
+        color: #e0e0e0;
+    }
+
+    body.dark form button {
+        background: #3a7bd5;
+    }
+
+    body.dark #task-list li {
+        background: #2a2a3e;
+        color: #e0e0e0;
+        box-shadow: 0 1px 3px rgba(0,0,0,.3);
+    }
+
+    body.dark .task-info .desc {
+        color: #a0a0b0;
+    }
+
+    body.dark .filters button {
+        background: #2a2a3e;
+        border-color: #444;
+        color: #e0e0e0;
+    }
+
+        body.dark .filters button.active {
+            background: #3a7bd5;
+            border-color: #3a7bd5;
+        }
+
+    body.dark .counter {
+        color: #a0a0b0;
+    }
+
+    body.dark .logout-btn {
+        border-color: #e74c3c;
+        color: #e74c3c;
+    }
+
+        body.dark .logout-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+.theme-btn {
+    background: transparent;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-right: 8px;
+}
+
+body.dark .theme-btn {
+    border-color: #444;
+    color: #e0e0e0;
+}
