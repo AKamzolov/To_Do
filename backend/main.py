@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 # Импортируем наши функции безопасности
 from auth import get_current_user, get_password_hash, verify_password, create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES
-from datetime import timedelta
+from datetime import timedelta, datetime
 
 import logging
 from contextlib import asynccontextmanager
@@ -59,12 +59,17 @@ class Token(BaseModel):
 class TaskCreate(BaseModel):
     title: str
     description: Optional[str] = None
+    priority: Optional[str] = "medium"
+    due_date: Optional[datetime] = None
 
 class TaskResponse(BaseModel):
     id: int
     title: str
     description: Optional[str]
     completed: bool
+    owner_id: Optional[int]
+    priority: str
+    due_date: Optional[datetime]
 
     model_config = {"from_attributes": True}    # Важно для чтения из SQLAlchemy объектов [citation:5]
                                                 # Новый синтаксис Pydantic V2
@@ -108,7 +113,13 @@ def login_for_access_token(form_data: OAuth2PasswordRequestForm = Depends(), db:
 
 @app.post("/tasks/", response_model=TaskResponse)
 def create_task(task: TaskCreate, db: Session = Depends(get_db), current_user: models.User = Depends(get_current_user)):
-    db_task = models.Task(title=task.title, description=task.description, owner_id=current_user.id)
+    db_task = models.Task(
+        title=task.title,
+        description=task.description,
+        owner_id=current_user.id,
+        priority=task.priority,
+        due_date=task.due_date,
+    )
     db.add(db_task)
     db.commit()
     db.refresh(db_task)
@@ -132,12 +143,19 @@ def complete_task(task_id: int, db: Session = Depends(get_db), current_user: mod
 
 @app.put("/tasks/{task_id}", response_model=TaskResponse)
 def update_task(task_id: int, task: TaskCreate, db: Session = Depends(get_db), current_user: models.User = Depends(get_current_user)):
-    db_task = db.query(models.Task).filter(models.Task.id == task_id, models.Task.owner_id == current_user.id).first()
+    db_task = db.query(models.Task).filter(
+        models.Task.id == task_id,
+        models.Task.owner_id == current_user.id
+    ).first()
     if not db_task:
         raise HTTPException(status_code=404, detail="Task not found")
     db_task.title = task.title
     if task.description is not None:
         db_task.description = task.description
+    if task.priority is not None:
+        db_task.priority = task.priority
+    if task.due_date is not None:
+        db_task.due_date = task.due_date
     db.commit()
     db.refresh(db_task)
     return db_task
